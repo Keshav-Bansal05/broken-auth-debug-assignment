@@ -1,0 +1,34 @@
+STEP 1 — LOGIN
+
+Command:
+curl -X POST http://127.0.0.1:3000/auth/login -H "Content-Type: application/json" -d '{"email":"your_email@example.com","password":"password123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"s1gzmb"}
+
+
+STEP 2 — VERIFY OTP
+
+Command:
+curl -X POST http://127.0.0.1:3000/auth/verify-otp -H "Content-Type: application/json" -d '{"loginSessionId":"s1gzmb","otp":"804023"}'
+
+Response:
+{"message":"OTP verified","sessionId":"s1gzmb"}
+
+
+STEP 3 — GENERATE TOKEN
+
+Command:
+curl -X POST http://127.0.0.1:3000/auth/token -H "Cookie: session_token=s1gzmb"
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...","expires_in":900}
+
+
+STEP 4 — PROTECTED ROUTE
+
+Command:
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." http://127.0.0.1:3000/protected
+
+Response:
+{"message":"Access granted","user":{"email":"your_email@example.com","sessionId":"s1gzmb"},"success_flag":"FLAG-eW91cl9lbWFpbEBleGFtcGxlLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="}
