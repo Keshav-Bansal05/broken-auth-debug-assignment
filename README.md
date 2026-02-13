@@ -109,3 +109,96 @@ To submit your assignment:
     *   This file must contain the terminal output of all 4 test commands (Login, Verify OTP, Get Token, Access Protected Route).
     *   Ensure the final command's output showing the `success_flag` is clearly visible in this file.
 3.  Share the link to your repository.
+
+
+---
+
+# ✅ My Solution
+
+This section documents the fixes I implemented to restore the complete authentication flow.
+
+---
+
+## 🛠️ Issues Fixed
+
+### 1. Broken Middleware Chain
+- Logger middleware was missing `next()`
+- This caused requests to hang indefinitely
+- Fixed by properly forwarding middleware execution
+
+---
+
+### 2. OTP Logging Issue
+- OTP was generated but not clearly visible in logs
+- Improved logging so OTP is printed in the server console
+
+---
+
+### 3. Session & Cookie Flow
+- Ensured OTP verification correctly creates a session cookie
+- Verified proper handling of `session_token` using `res.cookie()`
+
+---
+
+### 4. Incorrect Token Generation Logic
+- `/auth/token` was incorrectly reading Authorization header
+- Fixed to read session from cookies:
+  `req.cookies.session_token`
+- Implemented correct JWT generation using session data
+
+---
+
+### 5. Broken Authentication Middleware
+- `auth.js` middleware was missing `next()`
+- This caused `/protected` route to hang
+- Fixed JWT validation and proper middleware chaining
+
+---
+
+## 🔐 Final Working Flow
+
+1. Login → Receive `loginSessionId` and OTP  
+2. Verify OTP → Session cookie generated  
+3. Generate Token → JWT access token issued  
+4. Protected Route → Successfully returns user data and success flag  
+
+---
+
+## 🏁 Final Result
+
+Successful execution of the protected route with a success flag.
+
+---
+
+## 📸 Execution Proof
+
+Below is the complete execution flow captured from Git Bash showing:
+
+- Login  
+- OTP verification  
+- Token generation  
+- Protected route success  
+
+### 🔽 Screenshot
+
+![Full Authentication Flow](./screenshot.png)
+
+> If the image does not load, ensure the file name is exactly `screenshot.png` and is in the root folder.
+
+---
+
+## 📦 Submission Notes
+
+- `output.txt` contains terminal outputs of:
+  - Login
+  - OTP Verification
+  - Token Generation
+  - Protected Route Success
+
+- All endpoints are fully functional after debugging.
+
+---
+
+## 👨‍💻 Author
+
+**Keshav Bansal**
